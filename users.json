@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Myrza",
+    "phone": "+7 (771) 352-87-39",
+    "passwordHash": "$2b$10$HFzddSEResPlh42SbGBrPeRmxSdQCkqa47FJ1.yWkfKcXmJjT9xXK",
+    "createdAt": "2026-12-01T19:46:29.198Z"
+  },
+  {
+    "name": "Aidana",
+    "phone": "+7 (777) 777-77-77",
+    "passwordHash": "$2b$10$pitSPdzqXDgs8sMW01NaYuRgtIbiOaZxpTiioBn7YrwpjldWhiOrO",
+    "createdAt": "2026-12-01T19:59:24.561Z"
+  }
+]
