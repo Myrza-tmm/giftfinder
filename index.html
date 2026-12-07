@@ -1,961 +1,179 @@
 <!DOCTYPE html>
 <html lang="kk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GiftFinder  — Сыйлық дүкені және таңдау платформасы</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #0f1221;
-      --card: #181d34;
-      --card-2: #202746;
-      --text: #f4f6ff;
-      --muted: #9aa4c7;
-      --accent: #ff4d8d;
-      --accent-2: #7c5cff;
-      --ok: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-
-    * { box-sizing: border-box; font-family: 'Inter', sans-serif; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top right, #271b4a, var(--bg) 55%);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .auth-wrap {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .auth-top { text-align: center; margin-bottom: 18px; }
-    .logo { font-size: 46px; }
-    .auth-top h1 { margin: 6px 0 4px; font-size: 28px; }
-    .auth-top p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .auth-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .auth-card h2 { margin: 0 0 4px; }
-    .sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin: 12px 0 6px; }
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0 12px;
-    }
-    .input-wrap input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 12px 0;
-      outline: none;
-      font-size: 14px;
-    }
-    .eye {
-      background: none;
-      border: none;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 16px;
-    }
-    .error {
-      display: none;
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid var(--danger);
-      color: #fecaca;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 10px;
-    }
-    .error.show { display: block; }
-    .main-btn {
-      width: 100%;
-      margin-top: 18px;
-      padding: 13px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: white;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .link { text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; }
-    .link b { color: #ff85b3; cursor: pointer; }
-
-    .app-shell { max-width: 1120px; margin: 0 auto; padding: 20px; }
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 14px 18px;
-      border-radius: 18px;
-      margin-bottom: 16px;
-    }
-    .brand h1 { margin: 0; font-size: 22px; }
-    .brand h1 span { color: var(--accent); }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .pill {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .icon-btn {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 13px;
-    }
-    .icon-btn.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border-color: transparent;
-    }
-
-    .reminder-bar {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #fde68a;
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 18px;
-      padding-bottom: 4px;
-    }
-    .tab-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 10px 16px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      background: var(--card-2);
-      color: var(--text);
-      border-color: var(--accent);
-    }
-
-    .filters {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .select, .search-input {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 14px;
-    }
-    .g-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .g-emoji { font-size: 38px; margin-bottom: 8px; }
-    .g-meta { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .g-title { margin: 0 0 6px; font-size: 17px; }
-    .g-desc { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.4; }
-    .g-price { font-size: 17px; font-weight: 800; color: #ff85b3; margin-bottom: 10px; }
-    .card-actions { display: flex; gap: 8px; }
-    .btn-sm {
-      flex: 1;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .btn-sm.primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      border: none;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 16px;
-    }
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-    }
-    .mini-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-2);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
-    }
-
-    .cart-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--card-2);
-      padding: 12px;
-      border-radius: 12px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
-    .qty-box { display: flex; align-items: center; gap: 8px; }
-    .qty-btn {
-      width: 26px; height: 26px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      font-weight: 700;
-    }
-    .summary-line {
-      display: flex;
-      justify-content: space-between;
-      margin: 8px 0;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .summary-line.total {
-      color: var(--text);
-      font-size: 18px;
-      font-weight: 800;
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      text-align: center;
-    }
-    .qr-box {
-      width: 150px;
-      height: 150px;
-      margin: 14px auto;
-      background: white;
-      color: #111;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      border: 4px solid #ef4444;
-    }
-    .badge-ok {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GiftFinder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0b0e1e;--card:#171b35;--card-2:#22284d;--text:#f4f6ff;--muted:#9aa4c7;--accent:#ff4d8d;--accent-2:#7c5cff;--border:rgba(255,255,255,.1)}
+*{box-sizing:border-box;font-family:'Inter',sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
+h1,h2{font-family:'Unbounded',sans-serif}
+.auth-wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.auth-top{text-align:center}.logo{font-size:56px}.auth-top h1{font-size:32px;margin:10px 0 4px}.auth-top p{color:var(--muted);margin:0}
+.auth-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:24px;margin-top:20px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+.input-wrap{display:flex;align-items:center;gap:8px;background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:0 12px}.input-wrap input{width:100%;background:transparent;border:none;color:var(--text);padding:12px 0;outline:none;font-size:14px}
+.eye{background:none;border:none;color:var(--text);cursor:pointer}.error{display:none;background:rgba(239,68,68,.15);border:1px solid #ef4444;color:#fecaca;padding:10px;border-radius:10px;font-size:13px}.error.show{display:block}
+.main-btn{width:100%;margin-top:18px;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.link{text-align:center;font-size:13px;color:var(--muted);margin-top:14px}.link b{color:#ff85b3;cursor:pointer}
+.app-shell{max-width:1180px;margin:0 auto;padding:20px}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);padding:14px 18px;border-radius:20px;margin-bottom:16px;position:sticky;top:12px;z-index:10}
+.brand h1{margin:0;font-size:22px}.brand h1 span{color:var(--accent)}.brand p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pill{background:var(--card-2);border:1px solid var(--border);padding:8px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.icon-btn{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:8px 13px;border-radius:12px;cursor:pointer;font-weight:600;font-size:13px}.icon-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none}
+.hero{background:linear-gradient(135deg,#ff4d8d22,#7c5cff33);border:1px solid var(--border);border-radius:22px;padding:22px;margin-bottom:16px}
+.hero h2{margin:0 0 6px;font-size:22px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hero-btn{padding:11px 16px;border-radius:12px;border:none;cursor:pointer;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-2))}.hero-btn.ghost{background:var(--card-2);border:1px solid var(--border)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px}.tab-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:10px 16px;border-radius:12px;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap}.tab-btn.active{background:var(--card-2);color:var(--text);border-color:var(--accent)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}.select,.search-input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);padding:11px 12px;border-radius:12px;font-size:13px;outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.g-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.g-img{width:100%;height:190px;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff}.badge.hit{background:#ef4444}.badge.new{background:#22c55e}.badge.sale{background:#f59e0b;color:#111}
+.g-body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.g-top{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:6px}.stars{color:#fbbf24}
+.g-title{margin:0 0 8px;font-size:17px}.specs{list-style:none;margin:0 0 10px;padding:0;font-size:12px;color:var(--muted);line-height:1.6}.specs li::before{content:"• ";color:var(--accent)}
+.g-price{font-size:18px;font-weight:800;color:#ff85b3}.old-price{font-size:12px;color:var(--muted);text-decoration:line-through}
+.save-box{background:rgba(34,197,94,.13);border:1px solid rgba(34,197,94,.35);border-radius:12px;padding:9px 10px;font-size:12px;margin-bottom:10px;line-height:1.5}.save-box b{color:#86efac}
+.card-actions{display:flex;gap:8px}.btn-sm{flex:1;padding:10px;border-radius:11px;border:1px solid var(--border);background:var(--card-2);color:var(--text);font-weight:600;font-size:12px;cursor:pointer}.btn-sm.primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:none}.btn-sm.green{background:#16a34a;border:none;width:100%;margin-top:8px}.btn-sm:disabled{opacity:.6}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}@media(max-width:820px){.two-col{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px}
+.mini-item{display:flex;gap:10px;align-items:center;background:var(--card-2);padding:10px;border-radius:14px;margin-bottom:8px;font-size:13px}.mini-item img{width:56px;height:56px;object-fit:cover;border-radius:10px}.mini-item small{color:var(--muted);display:block;font-size:11px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card-2);padding:12px;border-radius:12px;margin-bottom:10px;flex-wrap:wrap}.cart-row img{width:48px;height:48px;object-fit:cover;border-radius:10px}
+.qty-box{display:flex;align-items:center;gap:8px}.qty-btn{width:26px;height:26px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:700}
+.summary-line{display:flex;justify-content:space-between;margin:8px 0;font-size:14px;color:var(--muted)}.summary-line.total{color:var(--text);font-size:18px;font-weight:800;border-top:1px solid var(--border);padding-top:10px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px;z-index:50}.modal-backdrop.show{display:flex}.modal{width:100%;max-width:460px;background:var(--card);border:1px solid var(--border);border-radius:22px;padding:22px;text-align:center}.qr-box{width:150px;height:150px;margin:14px auto;background:#fff;color:#111;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;border:4px solid #ef4444}.badge-ok{display:inline-block;background:rgba(34,197,94,.18);color:#86efac;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.quiz-opt{width:100%;text-align:left;background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:12px;border-radius:12px;margin-bottom:8px;cursor:pointer;font-weight:600}
+</style>
 </head>
 <body>
-
-  <div id="auth-screen" class="auth-wrap">
-    <div class="auth-top">
-      <div class="logo">🎁</div>
-      <h1>GiftFinder</h1>
-      <p>Сыйлық таңдау, өз бокс құрастыру және лезде тапсырыс беру</p>
-    </div>
-
-    <div class="auth-card">
-      <h2 id="auth-title">Қош келдіңіз!</h2>
-      <p class="sub" id="auth-sub">Жалғастыру үшін нөмірмен кіріңіз</p>
-
-      <div id="error-box" class="error"></div>
-
-      <div id="name-field" style="display: none;">
-        <label>Атыңыз</label>
-        <div class="input-wrap">
-          <span>👤</span>
-          <input type="text" id="reg-name" placeholder="Мысалы: Айдана" />
-        </div>
-      </div>
-
-      <label>Телефон нөмірі</label>
-      <div class="input-wrap">
-        <span>📱</span>
-        <input type="tel" id="phone" placeholder="+7 (777) 123-45-67" maxlength="18" />
-      </div>
-
-      <label>Құпия сөз</label>
-      <div class="input-wrap">
-        <span>🔒</span>
-        <input type="password" id="password" placeholder="••••••••" />
-        <button type="button" class="eye" onclick="togglePass()">👁️</button>
-      </div>
-
-      <button class="main-btn" onclick="handleAuth()">Кіру</button>
-
-      <p class="link">
-        <span id="toggle-text">Аккаунтыңыз жоқ па?</span>
-        <b id="toggle-link" onclick="toggleAuthMode()">Тіркелу</b>
-      </p>
-    </div>
-  </div>
-
-  <div id="app-screen" class="app-shell" style="display: none;">
-    <div class="topbar">
-      <div class="brand">
-        <h1>Gift<span>Store</span></h1>
-        <p></p>
-      </div>
-      <div class="top-right">
-        <div class="pill">🪙 Бонус: <span id="bonus-balance">1 500</span> ₸</div>
-        <button class="icon-btn" onclick="switchTab('wishlist')">💖 Таңдаулы (<span id="wish-count">0</span>)</button>
-        <button class="icon-btn active" onclick="switchTab('cart')">🛒 Себет (<span id="cart-count">0</span>)</button>
-        <div class="pill">👤 <span id="user-name">Қолданушы</span></div>
-        <button class="icon-btn" onclick="logout()">🚪 Шығу</button>
-      </div>
-    </div>
-
-    <div class="reminder-bar" id="reminder-banner">
-      <span>🎂 <b></b> Дайын сыйлықтарды қараңыз!</span>
-      <button class="btn-sm primary" style="flex:0; padding:6px 12px;" onclick="switchTab('shop')">Сыйлық таңдау</button>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-shop" onclick="switchTab('shop')">🛍️ Сыйлық дүкені</button>
-      <button class="tab-btn" id="tab-builder" onclick="switchTab('builder')">📦 Бокс құрастыру</button>
-      <button class="tab-btn" id="tab-wishlist" onclick="switchTab('wishlist')">🎁 Құпия Wishlist</button>
-      <button class="tab-btn" id="tab-dates" onclick="switchTab('dates')">📅 Маңызды күндер</button>
-      <button class="tab-btn" id="tab-cart" onclick="switchTab('cart')">🛒 Себет және Төлем</button>
-      <button class="tab-btn" id="tab-orders" onclick="switchTab('orders')">📦 Тапсырыстарым</button>
-    </div>
-
-    <section id="view-shop">
-      <div class="filters">
-        <input class="search-input" id="search-input" placeholder="🔍 Сыйлық атауын іздеу..." oninput="renderShop()" />
-        <select class="select" id="cat-filter" onchange="renderShop()">
-          <option value="all">Барлық санат</option>
-          <option value="Гаджет">Гаджет</option>
-          <option value="Сұлулық">Парфюм</option>
-          <option value="Үй">Жайлылық</option>
-          <option value="Сертификат">Сертификат</option>
-        </select>
-        <select class="select" id="budget-filter" onchange="renderShop()">
-          <option value="all">Кез келген бюджет</option>
-          <option value="low">25 000 ₸ дейін</option>
-          <option value="mid">25 000 – 50 000 ₸</option>
-          <option value="high">50 000 ₸ жоғары</option>
-        </select>
-      </div>
-      <div class="grid" id="shop-grid"></div>
-    </section>
-
-    <section id="view-builder" style="display: none;">
-      <div class="two-col">
-        <div class="panel">
-          <h3>1. Қорап ішіне сыйлықтар қосыңыз</h3>
-          <div id="builder-catalog"></div>
-        </div>
-        <div class="panel">
-          <h3>2. Сіздің жеке Gift Box-ыңыз</h3>
-          <label>Қорап стилі</label>
-          <select class="select" id="box-style">
-            <option value="Премиум қара қорап (+2 000 ₸)" data-extra="2000">Премиум қара қорап (+2 000 ₸)</option>
-            <option value="Нәзік қызғылт қорап (+1 500 ₸)" data-extra="1500">Нәзік қызғылт қорап (+1 500 ₸)</option>
-            <option value="Эко крафт қорап (+1 000 ₸)" data-extra="1000">Эко крафт қорап (+1 000 ₸)</option>
-          </select>
-
-          <label>Құттықтау хат (QR-кодқа жазылады)</label>
-          <input class="search-input" id="box-note" placeholder="Мысалы: Туған күніңмен! Бақытты бол!" />
-
-          <div style="margin-top: 14px;" id="box-selected-list"></div>
-          <div class="summary-line total">
-            <span>Бокс бағасы:</span>
-            <span id="box-total">1 000 ₸</span>
-          </div>
-          <button class="main-btn" onclick="addCustomBoxToCart()">Боксты себетке салу</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-wishlist" style="display: none;">
-      <div class="panel">
-        <h3>🎁 Тілектер тізімі (Достар құпия брондай алады)</h3>
-        <p class="sub">Достарыңыз бір сыйлықты брондаса, ол бәріне «Брондалған» болып көрінеді, бірақ кім алғаны тосынсый күйінде қалады.</p>
-        <div class="grid" id="wishlist-grid"></div>
-      </div>
-    </section>
-
-    <section id="view-dates" style="display: none;">
-      <div class="two-col">
-        <div class="panel">
-          <h3>📅 Жаңа мереке / туған күн қосу</h3>
-          <label>Адамның аты және жақындығы</label>
-          <input class="search-input" id="rem-person" placeholder="Мысалы: Анам, Досым Данияр" />
-          <label>Мереке күні</label>
-          <input class="search-input" type="date" id="rem-date" />
-          <button class="main-btn" onclick="addReminder()">Күнтізбеге қосу</button>
-        </div>
-        <div class="panel">
-          <h3>Сақталған күндер</h3>
-          <div id="reminders-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-cart" style="display: none;">
-      <div class="two-col">
-        <div class="panel">
-          <h3>🛒 Себеттегі сыйлықтар</h3>
-          <div id="cart-items"></div>
-        </div>
-        <div class="panel">
-          <h3>💳 Төлем және Жеткізу</h3>
-          <label>Жеткізу тәсілі</label>
-          <select class="select" id="delivery-type" onchange="renderCart()">
-            <option value="0">Алып кету (0 ₸)</option>
-            <option value="2000">Курьермен жеткізу — 2 сағатта (+2 000 ₸)</option>
-          </select>
-
-          <label style="display:flex; align-items:center; gap:8px; margin-top:12px; color:var(--text); cursor:pointer;">
-            <input type="checkbox" id="gift-wrap" onchange="renderCart()" />
-            Сыйлық қағазы мен лентаға орау (+1 500 ₸)
-          </label>
-
-          <label style="display:flex; align-items:center; gap:8px; margin-top:8px; color:var(--text); cursor:pointer;">
-            <input type="checkbox" id="use-bonus" onchange="renderCart()" />
-            Бонустық баланс қолдану
-          </label>
-
-          <label>Промокод (кеңес: <code>GIFT10</code> — 10% жеңілдік)</label>
-          <div style="display:flex; gap:8px;">
-            <input class="search-input" id="promo-input" placeholder="GIFT10" />
-            <button class="btn-sm" style="flex:0; padding:0 14px;" onclick="applyPromo()">Қолдану</button>
-          </div>
-          <div id="promo-msg" style="font-size:12px; color:#86efac; margin-top:6px;"></div>
-
-          <div style="margin-top:14px;">
-            <div class="summary-line"><span>Тауарлар:</span><span id="sum-sub">0 ₸</span></div>
-            <div class="summary-line"><span>Жеткізу және орау:</span><span id="sum-extra">0 ₸</span></div>
-            <div class="summary-line"><span>Жеңілдік / Бонус:</span><span id="sum-disc">0 ₸</span></div>
-            <div class="summary-line total"><span>Төлеуге:</span><span id="sum-total">0 ₸</span></div>
-          </div>
-
-          <button class="main-btn" onclick="openPaymentModal()">Kaspi QR / Картамен төлеу</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="view-orders" style="display: none;">
-      <div class="panel">
-        <h3>📦 Рәсімделген тапсырыстар</h3>
-        <div id="orders-list"></div>
-      </div>
-    </section>
-  </div>
-
-  <div class="modal-backdrop" id="pay-modal">
-    <div class="modal" id="pay-step-1">
-      <h3>Kaspi QR арқылы төлем</h3>
-      <p class="sub">Төлем сомасы: <b id="modal-amount">0 ₸</b></p>
-      <div class="qr-box">
-        <div style="font-size:12px; color:#ef4444;">Kaspi QR</div>
-        <div style="font-size:34px;">⬛⬜⬛</div>
-        <div style="font-size:11px;">GiftStore</div>
-      </div>
-      <button class="main-btn" onclick="confirmPayment()">Төлемді растау</button>
-      <button class="btn-sm" style="width:100%; margin-top:8px;" onclick="closeModal()">Болдырмау</button>
-    </div>
-
-    <div class="modal" id="pay-step-2" style="display:none;">
-      <div style="font-size:44px;">✅</div>
-      <h3>Төлем сәтті өтті!</h3>
-      <span class="badge-ok">Тапсырыс қабылданды</span>
-      <p class="sub" id="receipt-info" style="margin-top:12px;"></p>
-      <button class="main-btn" onclick="closeModal(); switchTab('orders');">Тапсырыстарды көру</button>
-    </div>
-  </div>
-
-  <script>
-    function getApiUrl(endpoint) {
-      const isLocal3000 = window.location.hostname === "localhost" && window.location.port === "3000";
-      return isLocal3000 ? endpoint : `http://localhost:3000${endpoint}`;
-    }
-
-    let isRegister = false;
-    const phoneInput = document.getElementById("phone");
-
-    phoneInput.addEventListener("focus", () => { if (!phoneInput.value) phoneInput.value = "+7 ("; });
-    phoneInput.addEventListener("blur", () => { if (phoneInput.value === "+7 (" || phoneInput.value === "+7") phoneInput.value = ""; });
-    phoneInput.addEventListener("input", (e) => {
-      let digits = e.target.value.replace(/\D/g, "");
-      if (!digits) { e.target.value = ""; return; }
-      digits = (digits[0] === "8" || digits[0] === "7" ? "7" + digits.slice(1) : "7" + digits).slice(0, 11);
-      let out = "+7";
-      if (digits.length > 1) out += " (" + digits.slice(1, 4);
-      if (digits.length >= 4) out += ") " + digits.slice(4, 7);
-      if (digits.length >= 7) out += "-" + digits.slice(7, 9);
-      if (digits.length >= 9) out += "-" + digits.slice(9, 11);
-      e.target.value = out;
-    });
-
-    function togglePass() {
-      const p = document.getElementById("password");
-      p.type = p.type === "password" ? "text" : "password";
-    }
-
-    function toggleAuthMode() {
-      isRegister = !isRegister;
-      document.getElementById("auth-title").innerText = isRegister ? "Тіркелу" : "Қош келдіңіз!";
-      document.getElementById("auth-sub").innerText = isRegister ? "Жаңа аккаунт ашыңыз" : "Жалғастыру үшін нөмірмен кіріңіз";
-      document.querySelector(".main-btn").innerText = isRegister ? "Тіркелу" : "Кіру";
-      document.getElementById("toggle-text").innerText = isRegister ? "Аккаунтыңыз бар ма?" : "Аккаунтыңыз жоқ па?";
-      document.getElementById("toggle-link").innerText = isRegister ? "Кіру" : "Тіркелу";
-      document.getElementById("name-field").style.display = isRegister ? "block" : "none";
-      document.getElementById("error-box").classList.remove("show");
-    }
-
-    function showAuthError(msg) {
-      const box = document.getElementById("error-box");
-      box.innerText = msg;
-      box.classList.add("show");
-    }
-
-    async function handleAuth() {
-      const phone = phoneInput.value.trim();
-      const password = document.getElementById("password").value.trim();
-      const name = document.getElementById("reg-name").value.trim();
-      if (phone.replace(/\D/g, "").length !== 11) return showAuthError("Телефон нөмірін толық енгізіңіз!");
-      if (password.length < 4) return showAuthError("Құпия сөз кемінде 4 таңбадан тұруы керек!");
-      document.getElementById("error-box").classList.remove("show");
-
-      try {
-        const res = await fetch(getApiUrl("/api/auth"), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ mode: isRegister ? "register" : "login", name, phone, password })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) return showAuthError(data.message || "Қате шықты!");
-
-        const finalName = (data.user && data.user.name) || name || phone;
-        document.getElementById("user-name").innerText = finalName;
-        document.getElementById("auth-screen").style.display = "none";
-        document.getElementById("app-screen").style.display = "block";
-        renderAll();
-      } catch {
-        showAuthError("Сервермен байланыс жоқ! Терминалда node script.js қосулы тұрғанын тексеріңіз.");
-      }
-    }
-
-    function logout() {
-      document.getElementById("app-screen").style.display = "none";
-      document.getElementById("auth-screen").style.display = "flex";
-      document.getElementById("password").value = "";
-    }
-
-    const catalog = [
-      { id: 1, emoji: "🎧", name: "Сымсыз құлаққап Pro", cat: "Гаджет", price: 35000, desc: "Белсенді шу басу функциясы бар стильді құлаққап" },
-      { id: 2, emoji: "🌸", name: "Элиталық парфюм 50мл", cat: "Сұлулық", price: 52000, desc: "Нәзік әрі ұзақ сақталатын ерекше хош иіс" },
-      { id: 3, emoji: "☕", name: "Кофемашина Compact", cat: "Үй", price: 65000, desc: "Үйде дәмді эспрессо мен капучино дайындауға" },
-      { id: 4, emoji: "📸", name: "Instax Mini камера", cat: "Гаджет", price: 42000, desc: "Естелік суреттерді сол сәтте басып шығарады" },
-      { id: 5, emoji: "🕯️", name: "Аромашам және диффузор", cat: "Үй", price: 14000, desc: "Бөлмеге жылылық пен тыныштық сыйлайды" },
-      { id: 6, emoji: "🎟️", name: "SPA  Массаж сертификаты", cat: "Сертификат", price: 22000, desc: "Толық релакс пен күш жинауға арналған сыйлық" }
-    ];
-
-    const miniItems = [
-      { id: "m1", emoji: "🍫", name: "Қолдан жасалған шоколад", price: 4500 },
-      { id: "m2", emoji: "🕯️", name: "Табиғи балауыз шам", price: 5000 },
-      { id: "m3", emoji: "🍵", name: "Таңдаулы шай жиынтығы", price: 6000 },
-      { id: "m4", emoji: "💌", name: "Дизайнерлік ашық хат", price: 2000 }
-    ];
-
-    let cart = [];
-    let wishlist = [
-      { id: 101, emoji: "⌚", name: "Смарт сағат", price: 45000, reservedBy: null },
-      { id: 102, emoji: "🎒", name: "Қалалық рюкзак", price: 29000, reservedBy: "Дос" }
-    ];
-    let reminders = [
-      { person: "Әлихан (Дос)", date: "2026-12-04" },
-      { person: "Анам", date: "2026-12-25" }
-    ];
-    let orders = [];
-    let selectedBoxItems = [];
-    let bonusBalance = 1500;
-    let promoDiscountRate = 0;
-
-    function fmt(n) {
-      return n.toLocaleString("ru-RU") + " ₸";
-    }
-
-    function switchTab(tab) {
-      ["shop", "builder", "wishlist", "dates", "cart", "orders"].forEach((t) => {
-        document.getElementById("view-" + t).style.display = t === tab ? "block" : "none";
-        const btn = document.getElementById("tab-" + t);
-        if (btn) btn.classList.toggle("active", t === tab);
-      });
-      renderAll();
-    }
-
-    function renderAll() {
-      document.getElementById("bonus-balance").innerText = bonusBalance.toLocaleString("ru-RU");
-      document.getElementById("cart-count").innerText = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("wish-count").innerText = wishlist.length;
-      renderShop();
-      renderBuilder();
-      renderWishlist();
-      renderReminders();
-      renderCart();
-      renderOrders();
-    }
-
-    function renderShop() {
-      const q = document.getElementById("search-input").value.toLowerCase().trim();
-      const cat = document.getElementById("cat-filter").value;
-      const budget = document.getElementById("budget-filter").value;
-
-      const list = catalog.filter((item) => {
-        const matchQ = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
-        const matchCat = cat === "all" || item.cat === cat;
-        const matchB =
-          budget === "all" ||
-          (budget === "low" && item.price <= 25000) ||
-          (budget === "mid" && item.price > 25000 && item.price <= 50000) ||
-          (budget === "high" && item.price > 50000);
-        return matchQ && matchCat && matchB;
-      });
-
-      document.getElementById("shop-grid").innerHTML = list.map((g) => `
-        <div class="g-card">
-          <div>
-            <div class="g-emoji">${g.emoji}</div>
-            <div class="g-meta">Санат: ${g.cat}</div>
-            <h3 class="g-title">${g.name}</h3>
-            <p class="g-desc">${g.desc}</p>
-          </div>
-          <div>
-            <div class="g-price">${fmt(g.price)}</div>
-            <div class="card-actions">
-              <button class="btn-sm primary" onclick="addToCart(${g.id})">+ Себетке</button>
-              <button class="btn-sm" onclick="addToWishlist(${g.id})">💖 Wishlist</button>
-            </div>
-          </div>
-        </div>
-      `).join("") || "<p>Сәйкес сыйлық табылмады.</p>";
-    }
-
-    function addToCart(id) {
-      const item = catalog.find((x) => x.id === id);
-      if (!item) return;
-      const found = cart.find((x) => x.id === item.id);
-      if (found) found.qty++;
-      else cart.push({ id: item.id, name: item.name, emoji: item.emoji, price: item.price, qty: 1 });
-      renderAll();
-    }
-
-    function addToWishlist(id) {
-      const item = catalog.find((x) => x.id === id);
-      if (!item || wishlist.some((w) => w.name === item.name)) return;
-      wishlist.push({ id: Date.now(), emoji: item.emoji, name: item.name, price: item.price, reservedBy: null });
-      renderAll();
-      alert(`«${item.name}» тілектер тізіміне қосылды!`);
-    }
-
-    function renderBuilder() {
-      document.getElementById("builder-catalog").innerHTML = miniItems.map((m) => `
-        <div class="mini-item">
-          <span>${m.emoji} <b>${m.name}</b> — ${fmt(m.price)}</span>
-          <button class="btn-sm primary" style="flex:0; padding:6px 12px;" onclick="toggleBoxItem('${m.id}')">Қосу</button>
-        </div>
-      `).join("");
-
-      const boxSelect = document.getElementById("box-style");
-      const extra = Number(boxSelect.selectedOptions[0].dataset.extra || 0);
-      const itemsSum = selectedBoxItems.reduce((s, x) => s + x.price, 0);
-
-      document.getElementById("box-selected-list").innerHTML = selectedBoxItems.length
-        ? selectedBoxItems.map((x, idx) => `
-            <div class="mini-item">
-              <span>${x.emoji} ${x.name} (${fmt(x.price)})</span>
-              <button class="qty-btn" onclick="removeBoxItem(${idx})">✕</button>
-            </div>
-          `).join("")
-        : "<p class='sub'>Әзірге ішкі сыйлықтар таңдалмаған</p>";
-
-      document.getElementById("box-total").innerText = fmt(extra + itemsSum);
-      boxSelect.onchange = renderBuilder;
-    }
-
-    function toggleBoxItem(id) {
-      const found = miniItems.find((m) => m.id === id);
-      if (found) selectedBoxItems.push(found);
-      renderBuilder();
-    }
-
-    function removeBoxItem(idx) {
-      selectedBoxItems.splice(idx, 1);
-      renderBuilder();
-    }
-
-    function addCustomBoxToCart() {
-      const boxSelect = document.getElementById("box-style");
-      const extra = Number(boxSelect.selectedOptions[0].dataset.extra || 0);
-      const total = extra + selectedBoxItems.reduce((s, x) => s + x.price, 0);
-      const note = document.getElementById("box-note").value.trim();
-
-      cart.push({
-        id: "box-" + Date.now(),
-        emoji: "📦",
-        name: `Жеке Gift Box (${selectedBoxItems.length} зат)${note ? ` • QR: «${note}»` : ""}`,
-        price: total,
-        qty: 1
-      });
-      selectedBoxItems = [];
-      document.getElementById("box-note").value = "";
-      renderAll();
-      switchTab("cart");
-    }
-
-    function renderWishlist() {
-      document.getElementById("wishlist-grid").innerHTML = wishlist.map((w) => `
-        <div class="g-card">
-          <div>
-            <div class="g-emoji">${w.emoji}</div>
-            <h3 class="g-title">${w.name}</h3>
-            <div class="g-price">${fmt(w.price)}</div>
-          </div>
-          <div>
-            ${w.reservedBy
-              ? `<span class="badge-ok">🔒 Брондалып қойған</span>`
-              : `<button class="btn-sm primary" style="width:100%;" onclick="reserveWish(${w.id})">Құпия брондау</button>`
-            }
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function reserveWish(id) {
-      const item = wishlist.find((w) => w.id === id);
-      if (item) item.reservedBy = "Құпия дос";
-      renderWishlist();
-    }
-
-    // REMINDERS
-    function addReminder() {
-      const person = document.getElementById("rem-person").value.trim();
-      const date = document.getElementById("rem-date").value;
-      if (!person || !date) return;
-      reminders.push({ person, date });
-      document.getElementById("rem-person").value = "";
-      document.getElementById("rem-date").value = "";
-      renderReminders();
-    }
-
-    function renderReminders() {
-      document.getElementById("reminders-list").innerHTML = reminders.map((r) => `
-        <div class="mini-item">
-          <span>🎉 <b>${r.person}</b></span>
-          <span>${r.date}</span>
-        </div>
-      `).join("");
-    }
-
-    function applyPromo() {
-      const code = document.getElementById("promo-input").value.trim().toUpperCase();
-      const msg = document.getElementById("promo-msg");
-      if (code === "GIFT10") {
-        promoDiscountRate = 0.1;
-        msg.innerText = "Промокод қолданылды: 10% жеңілдік!";
-      } else {
-        promoDiscountRate = 0;
-        msg.style.color = "#fca5a5";
-        msg.innerText = "Жарамды промокод: GIFT10";
-      }
-      renderCart();
-    }
-
-    function calcTotals() {
-      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const delivery = Number(document.getElementById("delivery-type").value || 0);
-      const wrap = document.getElementById("gift-wrap").checked ? 1500 : 0;
-      const extra = sub > 0 ? delivery + wrap : 0;
-
-      const promoDisc = Math.round(sub * promoDiscountRate);
-      const bonusUsed = document.getElementById("use-bonus").checked ? Math.min(bonusBalance, Math.max(0, sub - promoDisc)) : 0;
-      const total = Math.max(0, sub + extra - promoDisc - bonusUsed);
-
-      return { sub, extra, disc: promoDisc + bonusUsed, bonusUsed, total };
-    }
-
-    function renderCart() {
-      const box = document.getElementById("cart-items");
-      if (!cart.length) {
-        box.innerHTML = "<p class='sub'>Себет әзірге бос. Дүкеннен сыйлық таңдаңыз.</p>";
-      } else {
-        box.innerHTML = cart.map((item, idx) => `
-          <div class="cart-row">
-            <div>
-              <b>${item.emoji} ${item.name}</b><br />
-              <span style="font-size:12px; color:var(--muted);">${fmt(item.price)}</span>
-            </div>
-            <div class="qty-box">
-              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
-            </div>
-          </div>
-        `).join("");
-      }
-
-      const t = calcTotals();
-      document.getElementById("sum-sub").innerText = fmt(t.sub);
-      document.getElementById("sum-extra").innerText = fmt(t.extra);
-      document.getElementById("sum-disc").innerText = "-" + fmt(t.disc);
-      document.getElementById("sum-total").innerText = fmt(t.total);
-    }
-
-    function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      renderAll();
-    }
-
-    function openPaymentModal() {
-      const t = calcTotals();
-      if (t.total <= 0 && cart.length === 0) return alert("Алдымен себетке сыйлық салыңыз!");
-      document.getElementById("modal-amount").innerText = fmt(t.total);
-      document.getElementById("pay-step-1").style.display = "block";
-      document.getElementById("pay-step-2").style.display = "none";
-      document.getElementById("pay-modal").classList.add("show");
-    }
-
-    function confirmPayment() {
-      const t = calcTotals();
-      bonusBalance = Math.max(0, bonusBalance - t.bonusUsed) + Math.round(t.total * 0.05);
-      const orderId = "GF-" + Math.floor(100000 + Math.random() * 900000);
-      orders.unshift({
-        id: orderId,
-        total: t.total,
-        count: cart.reduce((s, i) => s + i.qty, 0),
-        status: "Төленді • Дайындалуда",
-        date: new Date().toLocaleDateString("kk-KZ")
-      });
-
-      cart = [];
-      promoDiscountRate = 0;
-      document.getElementById("use-bonus").checked = false;
-      document.getElementById("promo-input").value = "";
-      document.getElementById("promo-msg").innerText = "";
-
-      document.getElementById("pay-step-1").style.display = "none";
-      document.getElementById("pay-step-2").style.display = "block";
-      document.getElementById("receipt-info").innerText = `Чек №${orderId} • Төленді: ${fmt(t.total)}`;
-      renderAll();
-    }
-
-    function closeModal() {
-      document.getElementById("pay-modal").classList.remove("show");
-    }
-
-    function renderOrders() {
-      document.getElementById("orders-list").innerHTML = orders.length
-        ? orders.map((o) => `
-            <div class="cart-row">
-              <div>
-                <b>Тапсырыс #${o.id}</b> • ${o.date}<br />
-                <span class="badge-ok">${o.status}</span>
-              </div>
-              <b>${fmt(o.total)}</b>
-            </div>
-          `).join("")
-        : "<p class='sub'>Әзірге тапсырыстар жоқ.</p>";
-    }
-  </script>
+<div id="auth-screen" class="auth-wrap">
+<div class="auth-top"><div class="logo">🎁</div><h1>GiftFinder</h1><p>Сыйлық тап</p></div>
+<div class="auth-card"><h2 id="auth-title">Кіру</h2><p class="sub" id="auth-sub">Нөмірмен кіріңіз</p><div id="error-box" class="error"></div>
+<div id="name-field" style="display:none"><label>Атыңыз</label><div class="input-wrap"><span>👤</span><input type="text" id="reg-name" placeholder="Айдана" /></div></div>
+<label>Телефон</label><div class="input-wrap"><span>📱</span><input type="tel" id="phone" placeholder="+7 (777) 123-45-67" maxlength="18" /></div>
+<label>Құпия сөз</label><div class="input-wrap"><span>🔒</span><input type="password" id="password" placeholder="••••••••" /><button type="button" class="eye" onclick="togglePass()">👁️</button></div>
+<button class="main-btn" onclick="handleAuth()">Кіру</button><p class="link"><span id="toggle-text">Аккаунт жоқ па?</span> <b id="toggle-link" onclick="toggleAuthMode()">Тіркелу</b></p></div>
+</div>
+
+<div id="app-screen" class="app-shell" style="display:none">
+<div class="topbar"><div class="brand"><h1>Gift<span>Store</span></h1><p>Алматы</p></div><div class="top-right"><div class="pill">🪙 <span id="bonus-balance">1 500</span> ₸</div><button class="icon-btn" onclick="switchTab('wishlist')">💖 (<span id="wish-count">0</span>)</button><button class="icon-btn active" onclick="switchTab('cart')">🛒 (<span id="cart-count">0</span>)</button><div class="pill">👤 <span id="user-name">Қолданушы</span></div><button class="icon-btn" onclick="logout()">🚪</button></div></div>
+<div class="hero"><h2>Не сыйлайсың?</h2><p>3 сұрақ — дайын сыйлық + ең арзан жері.</p><div class="hero-actions"><button class="hero-btn" onclick="openQuiz()">🎯 Сыйлық тап</button><button class="hero-btn ghost" onclick="luckyGift()">🎲 Маған таңда</button></div></div>
+<div class="tabs">
+<button class="tab-btn active" id="tab-shop" onclick="switchTab('shop')">🛍️ Дүкен</button>
+<button class="tab-btn" id="tab-builder" onclick="switchTab('builder')">📦 Бокс</button>
+<button class="tab-btn" id="tab-wishlist" onclick="switchTab('wishlist')">🎁 Wishlist</button>
+<button class="tab-btn" id="tab-dates" onclick="switchTab('dates')">📅 Күндер</button>
+<button class="tab-btn" id="tab-cart" onclick="switchTab('cart')">🛒 Себет</button>
+<button class="tab-btn" id="tab-orders" onclick="switchTab('orders')">📦 Тапсырыс</button>
+</div>
+<section id="view-shop"><div class="filters"><input class="search-input" id="search-input" placeholder="🔍 Іздеу..." oninput="renderShop()" /><select class="select" id="cat-filter" onchange="renderShop()"><option value="all">Барлығы</option><option value="Гаджет">Гаджет</option><option value="Сұлулық">Парфюм</option><option value="Үй">Үй</option><option value="Сертификат">Сертификат</option></select><select class="select" id="budget-filter" onchange="renderShop()"><option value="all">Баға</option><option value="low">25 000 ₸ дейін</option><option value="mid">25 000 – 50 000 ₸</option><option value="high">50 000 ₸+</option></select><select class="select" id="sort-filter" onchange="renderShop()"><option value="pop">Танымал</option><option value="cheap">Арзанынан</option><option value="save">Көп үнемдеу</option></select></div><div class="grid" id="shop-grid"></div></section>
+<section id="view-builder" style="display:none"><div class="two-col"><div class="panel"><h3>Қорап ішіне</h3><div id="builder-catalog"></div></div><div class="panel"><h3>🎁 Бокс</h3><div id="box-preview" style="text-align:center;font-size:48px;margin:8px 0">📦</div><label>Қорап</label><select class="select" id="box-style"><option data-extra="2000">Қара (+2 000 ₸)</option><option data-extra="1500">Қызғылт (+1 500 ₸)</option><option data-extra="1000">Крафт (+1 000 ₸)</option></select><label>Хат</label><input class="search-input" id="box-note" placeholder="Туған күніңмен!" /><div style="margin-top:14px" id="box-selected-list"></div><div class="summary-line total"><span>Баға:</span><span id="box-total">1 000 ₸</span></div><button class="main-btn" onclick="addCustomBoxToCart()">Себетке</button></div></div></section>
+<section id="view-wishlist" style="display:none"><div class="panel"><h3>🎁 Wishlist</h3><div class="grid" id="wishlist-grid"></div></div></section>
+<section id="view-dates" style="display:none"><div class="two-col"><div class="panel"><h3>Күн қосу</h3><label>Адам</label><input class="search-input" id="rem-person" placeholder="Анам" /><label>Күні</label><input class="search-input" type="date" id="rem-date" /><button class="main-btn" onclick="addReminder()">Қосу</button></div><div class="panel"><h3>Сақталған</h3><div id="reminders-list"></div></div></div></section>
+<section id="view-cart" style="display:none"><div class="two-col"><div class="panel"><h3>🛒 Себет</h3><div id="cart-items"></div><div id="free-delivery" style="margin-top:10px;font-size:13px"></div></div><div class="panel"><h3>💳 Төлем</h3><label>Жеткізу</label><select class="select" id="delivery-type" onchange="renderCart()"><option value="0">Алып кету (0 ₸)</option><option value="2000">Курьер (+2 000 ₸)</option></select><label style="display:flex;gap:8px;margin-top:12px;cursor:pointer"><input type="checkbox" id="gift-wrap" onchange="renderCart()" /> Орау (+1 500 ₸)</label><label style="display:flex;gap:8px;margin-top:8px;cursor:pointer"><input type="checkbox" id="use-bonus" onchange="renderCart()" /> Бонус</label><label>Промокод: GIFT10</label><div style="display:flex;gap:8px"><input class="search-input" id="promo-input" placeholder="GIFT10" /><button class="btn-sm" style="flex:0;padding:0 14px" onclick="applyPromo()">OK</button></div><div id="promo-msg" style="font-size:12px;color:#86efac;margin-top:6px"></div><div style="margin-top:14px"><div class="summary-line"><span>Тауар:</span><span id="sum-sub">0 ₸</span></div><div class="summary-line"><span>Жеткізу:</span><span id="sum-extra">0 ₸</span></div><div class="summary-line"><span>Жеңілдік:</span><span id="sum-disc">0 ₸</span></div><div class="summary-line total"><span>Төлеу:</span><span id="sum-total">0 ₸</span></div></div><button class="main-btn" onclick="openPaymentModal()">Kaspi QR / Карта</button></div></div></section>
+<section id="view-orders" style="display:none"><div class="panel"><h3>📦 Тапсырыстар</h3><div id="orders-list"></div></div></section>
+</div>
+<div class="modal-backdrop" id="quiz-modal"><div class="modal"><h3 id="quiz-title">Кімге?</h3><div id="quiz-opts"></div><button class="btn-sm" style="width:100%;margin-top:6px" onclick="closeQuiz()">Жабу</button></div></div>
+<div class="modal-backdrop" id="lucky-modal"><div class="modal"><span style="font-size:60px" id="lucky-emoji">🎲</span><h3 id="lucky-title">...</h3><div id="lucky-result"></div><button class="main-btn" onclick="closeLucky()">Жарайды</button></div></div>
+<div class="modal-backdrop" id="pay-modal"><div class="modal" id="pay-step-1"><h3>Kaspi QR</h3><p class="sub">Сома: <b id="modal-amount">0 ₸</b></p><div class="qr-box"><div style="font-size:12px;color:#ef4444">Kaspi QR</div><div style="font-size:34px">⬛⬜⬛</div><div style="font-size:11px">GiftStore</div></div><button class="main-btn" onclick="confirmPayment()">Растау</button><button class="btn-sm" style="width:100%;margin-top:8px" onclick="closeModal()">Болдырмау</button></div><div class="modal" id="pay-step-2" style="display:none"><div style="font-size:44px">✅</div><h3>Төлем өтті!</h3><span class="badge-ok">Қабылданды</span><p class="sub" id="receipt-info" style="margin-top:12px"></p><button class="main-btn" onclick="closeModal();switchTab('orders')">Тапсырыс</button></div></div>
+
+<script>
+function getApiUrl(e){return window.location.hostname==="localhost"&&window.location.port==="3000"?e:`http://localhost:3000${e}`}
+let isRegister=false;const phoneInput=document.getElementById("phone");
+phoneInput.addEventListener("focus",()=>{if(!phoneInput.value)phoneInput.value="+7 ("});phoneInput.addEventListener("blur",()=>{if(phoneInput.value==="+7 ("||phoneInput.value==="+7")phoneInput.value=""});phoneInput.addEventListener("input",e=>{let t=e.target.value.replace(/\D/g,"");if(!t){e.target.value="";return}t=("7"+(t[0]==="8"||t[0]==="7"?t.slice(1):t)).slice(0,11);let a="+7";if(t.length>1)a+=" ("+t.slice(1,4);if(t.length>=4)a+=") "+t.slice(4,7);if(t.length>=7)a+="-"+t.slice(7,9);if(t.length>=9)a+="-"+t.slice(9,11);e.target.value=a});
+function togglePass(){const p=document.getElementById("password");p.type=p.type==="password"?"text":"password"}
+function toggleAuthMode(){isRegister=!isRegister;document.getElementById("auth-title").innerText=isRegister?"Тіркелу":"Кіру";document.getElementById("auth-sub").innerText=isRegister?"Жаңа аккаунт":"Нөмірмен кіріңіз";document.querySelector(".main-btn").innerText=isRegister?"Тіркелу":"Кіру";document.getElementById("toggle-text").innerText=isRegister?"Аккаунт бар ма?":"Аккаунт жоқ па?";document.getElementById("toggle-link").innerText=isRegister?"Кіру":"Тіркелу";document.getElementById("name-field").style.display=isRegister?"block":"none";document.getElementById("error-box").classList.remove("show")}
+function showAuthError(m){const b=document.getElementById("error-box");b.innerText=m;b.classList.add("show")}
+async function handleAuth(){const phone=phoneInput.value.trim(),password=document.getElementById("password").value.trim(),name=document.getElementById("reg-name").value.trim();if(phone.replace(/\D/g,"").length!==11)return showAuthError("Нөмірді толық енгіз!");if(password.length<4)return showAuthError("Құпия сөз 4+ таңба!");document.getElementById("error-box").classList.remove("show");try{const r=await fetch(getApiUrl("/api/auth"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:isRegister?"register":"login",name,phone,password})});const d=await r.json();if(!r.ok||!d.ok)return showAuthError(d.message||"Қате!");document.getElementById("user-name").innerText=(d.user&&d.user.name)||name||phone;document.getElementById("auth-screen").style.display="none";document.getElementById("app-screen").style.display="block";renderAll()}catch{showAuthError("Сервер жоқ! node script.js")}}
+function logout(){document.getElementById("app-screen").style.display="none";document.getElementById("auth-screen").style.display="flex";document.getElementById("password").value=""}
+const catalog=[
+{id:1,name:"Сымсыз құлаққап Pro",cat:"Гаджет",price:35000,cheapPrice:9900,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",specs:["Bluetooth 5.3","ANC","30 сағ","Type-C"],searchQuery:"беспроводные наушники pro",cheap:"9 900 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=беспроводные+наушники+pro&sorting=price_asc",badge:"sale",badgeText:"-71%",rating:"4.9",bought:214,forWhom:"dos,zhigit"},
+{id:2,name:"Парфюм 50мл",cat:"Сұлулық",price:52000,cheapPrice:10990,img:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=600&q=80",specs:["50 мл","Eau de Parfum","8-10 сағ","Сыйлық қорап"],searchQuery:"парфюм 50 мл женский",cheap:"10 990 ₸ • ZARA",cheapUrl:"https://www.zara.com/kz/ru/search?searchTerm=perfume+50+ml",badge:"new",badgeText:"NEW",rating:"4.8",bought:156,forWhom:"kyz,ana"},
+{id:3,name:"Кофемашина Compact",cat:"Үй",price:65000,cheapPrice:35800,img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=600&q=80",specs:["15 бар","1.5 л","1450 Вт","Эспрессо + капучино"],searchQuery:"кофемашина рожковая недорогая",cheap:"35 800 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=кофемашина+рожковая&sorting=price_asc",badge:"",badgeText:"",rating:"4.7",bought:89,forWhom:"ana,otbasy"},
+{id:4,name:"Instax Mini камера",cat:"Гаджет",price:42000,cheapPrice:42000,img:"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&q=80",specs:["Mini 12","Instax Mini","86×54 мм","AA ×2"],searchQuery:"Fujifilm Instax Mini 12",cheap:"42 000 ₸ • Бізде арзан",cheapUrl:"https://kaspi.kz/shop/search/?text=instax+mini+12&sort=price%3Aasc",badge:"hit",badgeText:"🔥 HIT",rating:"5.0",bought:312,forWhom:"kyz,dos"},
+{id:5,name:"Аромашам + диффузор",cat:"Үй",price:14000,cheapPrice:2120,img:"https://images.unsplash.com/photo-1603006905003-be475563bc59?w=600&q=80",specs:["40 сағ","100 мл","Ваниль / лаванда","2 дана"],searchQuery:"аромадиффузор для дома",cheap:"2 120 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=аромадиффузор+для+дома&sorting=price_asc",badge:"",badgeText:"",rating:"4.8",bought:178,forWhom:"kyz,ana"},
+{id:6,name:"SPA сертификаты",cat:"Сертификат",price:22000,cheapPrice:19000,img:"https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80",specs:["60 мин","Тай / майлы","4 ай","Алматы, 3 салон"],searchQuery:"SPA массаж сертификат Алматы",cheap:"19 000 ₸ • Imbir",cheapUrl:"https://imbir.kz/",badge:"",badgeText:"",rating:"4.9",bought:145,forWhom:"ana,kyz,dos"}
+];
+const miniItems=[
+{id:"m1",name:"Шоколад",price:4500,img:"https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=300&q=80",specs:"100 г • Сүтті / ащы",searchQuery:"шоколад ручной работы",cheap:"2 900 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=шоколад+ручной+работы&sorting=price_asc"},
+{id:"m2",name:"Балауыз шам",price:5000,img:"https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?w=300&q=80",specs:"40 сағ • Соя",searchQuery:"свеча соевая",cheap:"1 800 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=свеча+соевая&sorting=price_asc"},
+{id:"m3",name:"Шай жиынтығы",price:6000,img:"https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=300&q=80",specs:"3 түр • 50 г ×3",searchQuery:"чай набор подарочный",cheap:"3 200 ₸ • Kaspi",cheapUrl:"https://kaspi.kz/shop/search/?text=чай+набор&sort=price%3Aasc"},
+{id:"m4",name:"Ашық хат",price:2000,img:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=300&q=80",specs:"A6 • Қалың қағаз",searchQuery:"открытка дизайнерская",cheap:"900 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=открытка+дизайнерская&sorting=price_asc"}
+];
+let cart=[];
+let wishlist=[
+{id:101,name:"Смарт сағат",price:45000,cheapPrice:28500,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",specs:["AMOLED 1.4\"","14 күн","GPS + пульс","5 ATM"],searchQuery:"смарт часы",cheap:"28 500 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=смарт+часы&sorting=price_asc",rating:"4.9",bought:98,reservedBy:null},
+{id:102,name:"Рюкзак",price:29000,cheapPrice:12900,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",specs:["20 л","15.6\"","Су өткізбейді"],searchQuery:"рюкзак городской",cheap:"12 900 ₸ • Ozon",cheapUrl:"https://ozon.kz/search/?text=рюкзак+городской&sorting=price_asc",rating:"4.7",bought:67,reservedBy:"Дос"}
+];
+let reminders=[{person:"Әлихан",date:"2026-12-04"},{person:"Анам",date:"2026-12-25"}];
+let orders=[];let selectedBoxItems=[];let bonusBalance=1500;let promoDiscountRate=0;
+function fmt(n){return n.toLocaleString("ru-RU")+" ₸"}
+function switchTab(t){["shop","builder","wishlist","dates","cart","orders"].forEach(x=>{document.getElementById("view-"+x).style.display=x===t?"block":"none";const b=document.getElementById("tab-"+x);if(b)b.classList.toggle("active",x===t)});renderAll()}
+function renderAll(){document.getElementById("bonus-balance").innerText=bonusBalance.toLocaleString("ru-RU");document.getElementById("cart-count").innerText=cart.reduce((s,i)=>s+i.qty,0);document.getElementById("wish-count").innerText=wishlist.length;renderShop();renderBuilder();renderWishlist();renderReminders();renderCart();renderOrders()}
+async function goCheap(id){
+  const item=catalog.find(x=>x.id===id)||wishlist.find(x=>x.id===id);if(!item)return;
+  const btn=document.getElementById(`cheap-btn-${id}`);const box=document.getElementById(`cheap-box-${id}`);
+  if(btn){btn.innerText='⏳ Іздеп жатырмыз...';btn.disabled=true;}
+  try{
+    const res=await fetch(getApiUrl(`/api/cheapest?q=${encodeURIComponent(item.searchQuery||item.name)}`));
+    const data=await res.json();
+    if(data.ok){
+      if(box)box.innerHTML=`💚 Ең арзан: <b>${data.cheapest.price.toLocaleString('ru-RU')} ₸ • ${data.cheapest.store}</b><br><small>${data.all.map(a=>`${a.store}: ${a.price.toLocaleString('ru-RU')} ₸`).join(' • ')}</small>`;
+      window.open(data.cheapest.url,'_blank');
+    }else window.open(item.cheapUrl,'_blank');
+  }catch{window.open(item.cheapUrl,'_blank');}
+  finally{if(btn){btn.innerText='🔍 Ең арзанын іздеу';btn.disabled=false;}}
+}
+async function goCheapMini(id){
+  const item=miniItems.find(x=>x.id===id);if(!item)return;
+  try{const r=await fetch(getApiUrl(`/api/cheapest?q=${encodeURIComponent(item.searchQuery)}`));const d=await r.json();if(d.ok)window.open(d.cheapest.url,'_blank');else window.open(item.cheapUrl,'_blank');}catch{window.open(item.cheapUrl,'_blank');}
+}
+function renderShop(){
+const q=document.getElementById("search-input").value.toLowerCase().trim(),cat=document.getElementById("cat-filter").value,budget=document.getElementById("budget-filter").value,sort=document.getElementById("sort-filter").value;
+let list=catalog.filter(i=>{const a=i.name.toLowerCase().includes(q);const b=cat==="all"||i.cat===cat;const c=budget==="all"||(budget==="low"&&i.price<=25000)||(budget==="mid"&&i.price>25000&&i.price<=50000)||(budget==="high"&&i.price>50000);return a&&b&&c});
+if(sort==="cheap")list.sort((a,b)=>a.price-b.price);else if(sort==="save")list.sort((a,b)=>(b.price-b.cheapPrice)-(a.price-a.cheapPrice));else list.sort((a,b)=>b.bought-a.bought);
+document.getElementById("shop-grid").innerHTML=list.map(g=>{const save=g.price-g.cheapPrice;return `<div class="g-card">${g.badge?`<span class="badge ${g.badge}">${g.badgeText}</span>`:""}<img class="g-img" src="${g.img}"><div class="g-body"><div class="g-top"><span class="stars">⭐ ${g.rating} • ${g.bought} алды</span><span>${g.cat}</span></div><h3 class="g-title">${g.name}</h3><ul class="specs">${g.specs.map(s=>`<li>${s}</li>`).join("")}</ul><div><span class="g-price">${fmt(g.price)}</span> ${save>0?`<span class="old-price">${fmt(g.price+8000)}</span>`:""}</div><div class="save-box" id="cheap-box-${g.id}">💚 Ең арзан: <b>${g.cheap}</b>${save>0?`<br>🔥 ${fmt(save)} үнемдеу`:`<br>✅ Бізде арзан`}</div><div class="card-actions"><button class="btn-sm primary" onclick="addToCart(${g.id})">+ Себет</button><button class="btn-sm" onclick="addToWishlist(${g.id})">💖</button></div><button class="btn-sm green" id="cheap-btn-${g.id}" onclick="goCheap(${g.id})">🔍 Ең арзанын іздеу</button></div></div>`}).join("")||"<p>Табылмады.</p>";
+}
+function addToCart(id){const item=catalog.find(x=>x.id===id);if(!item)return;const f=cart.find(x=>x.id===item.id);if(f)f.qty++;else cart.push({id:item.id,name:item.name,img:item.img,price:item.price,qty:1});renderAll()}
+function addToWishlist(id){const item=catalog.find(x=>x.id===id);if(!item||wishlist.some(w=>w.name===item.name))return;wishlist.push({id:Date.now(),name:item.name,price:item.price,cheapPrice:item.cheapPrice,img:item.img,specs:item.specs,searchQuery:item.searchQuery,cheap:item.cheap,cheapUrl:item.cheapUrl,rating:item.rating,bought:item.bought,reservedBy:null});renderAll()}
+function renderBuilder(){
+document.getElementById("builder-catalog").innerHTML=miniItems.map(m=>`<div class="mini-item"><img src="${m.img}"><div style="flex:1"><b>${m.name}</b><small>${m.specs}</small><small style="color:#86efac">Ең арзан: ${m.cheap}</small></div><button class="btn-sm primary" style="flex:0;padding:6px 10px" onclick="toggleBoxItem('${m.id}')">Қосу</button><button class="btn-sm" style="flex:0;padding:6px 10px" onclick="goCheapMini('${m.id}')">Арзан →</button></div>`).join("");
+const sel=document.getElementById("box-style"),extra=Number(sel.selectedOptions[0].dataset.extra||0),sum=selectedBoxItems.reduce((s,x)=>s+x.price,0);
+document.getElementById("box-preview").innerText=selectedBoxItems.length?selectedBoxItems.map(x=>"🎁").join(""):"📦";
+document.getElementById("box-selected-list").innerHTML=selectedBoxItems.length?selectedBoxItems.map((x,i)=>`<div class="mini-item"><img src="${x.img}"><span>${x.name} (${fmt(x.price)})</span><button class="qty-btn" onclick="removeBoxItem(${i})">✕</button></div>`).join(""):"<p class='sub'>Таңдалмаған</p>";
+document.getElementById("box-total").innerText=fmt(extra+sum);sel.onchange=renderBuilder;
+}
+function toggleBoxItem(id){const f=miniItems.find(m=>m.id===id);if(f)selectedBoxItems.push(f);renderBuilder()}
+function removeBoxItem(i){selectedBoxItems.splice(i,1);renderBuilder()}
+function addCustomBoxToCart(){const sel=document.getElementById("box-style"),extra=Number(sel.selectedOptions[0].dataset.extra||0),total=extra+selectedBoxItems.reduce((s,x)=>s+x.price,0),note=document.getElementById("box-note").value.trim();cart.push({id:"box-"+Date.now(),name:`Box (${selectedBoxItems.length} зат)${note?` • «${note}»`:""}`,img:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=300&q=80",price:total,qty:1});selectedBoxItems=[];document.getElementById("box-note").value="";renderAll();switchTab("cart")}
+function renderWishlist(){document.getElementById("wishlist-grid").innerHTML=wishlist.map(w=>`<div class="g-card"><img class="g-img" src="${w.img}"><div class="g-body"><h3 class="g-title">${w.name}</h3><ul class="specs">${(w.specs||[]).map(s=>`<li>${s}</li>`).join("")}</ul><div><span class="g-price">${fmt(w.price)}</span></div><div class="save-box" id="cheap-box-${w.id}">💚 Ең арзан: <b>${w.cheap||""}</b></div>${w.reservedBy?`<span class="badge-ok">🔒 Брондалған</span>`:`<button class="btn-sm primary" style="width:100%" onclick="reserveWish(${w.id})">Брондау</button>`}<button class="btn-sm green" id="cheap-btn-${w.id}" onclick="goCheap(${w.id})">🔍 Ең арзанын іздеу</button></div></div>`).join("")}
+function reserveWish(id){const i=wishlist.find(w=>w.id===id);if(i)i.reservedBy="Дос";renderWishlist()}
+function addReminder(){const p=document.getElementById("rem-person").value.trim(),d=document.getElementById("rem-date").value;if(!p||!d)return;reminders.push({person:p,date:d});document.getElementById("rem-person").value="";document.getElementById("rem-date").value="";renderReminders()}
+function renderReminders(){const s=[...reminders].sort((a,b)=>new Date(a.date)-new Date(b.date));document.getElementById("reminders-list").innerHTML=s.map(r=>{const diff=Math.ceil((new Date(r.date)-new Date())/86400000);return `<div class="mini-item"><span>🎉 <b>${r.person}</b></span><span>${r.date} • ${diff>=0?diff+" күн қалды":"өтті"}</span></div>`}).join("")}
+function applyPromo(){const c=document.getElementById("promo-input").value.trim().toUpperCase(),m=document.getElementById("promo-msg");if(c==="GIFT10"){promoDiscountRate=.1;m.innerText="10% қолданылды!"}else{promoDiscountRate=0;m.style.color="#fca5a5";m.innerText="Код: GIFT10"}renderCart()}
+function calcTotals(){const sub=cart.reduce((s,i)=>s+i.price*i.qty,0),del=Number(document.getElementById("delivery-type").value||0),wrap=document.getElementById("gift-wrap").checked?1500:0,extra=sub>0?del+wrap:0,promo=Math.round(sub*promoDiscountRate),bonus=document.getElementById("use-bonus").checked?Math.min(bonusBalance,Math.max(0,sub-promo)):0,total=Math.max(0,sub+extra-promo-bonus);return{sub,extra,disc:promo+bonus,bonusUsed:bonus,total}}
+function renderCart(){const b=document.getElementById("cart-items");b.innerHTML=cart.length?cart.map((it,i)=>`<div class="cart-row"><div style="display:flex;gap:10px;align-items:center"><img src="${it.img||''}"><div><b>${it.name}</b><br><span style="font-size:12px;color:var(--muted)">${fmt(it.price)}</span></div></div><div class="qty-box"><button class="qty-btn" onclick="changeQty(${i},-1)">-</button><span>${it.qty}</span><button class="qty-btn" onclick="changeQty(${i},1)">+</button></div></div>`).join(""):"<p class='sub'>Себет бос.</p>";const t=calcTotals();document.getElementById("sum-sub").innerText=fmt(t.sub);document.getElementById("sum-extra").innerText=fmt(t.extra);document.getElementById("sum-disc").innerText="-"+fmt(t.disc);document.getElementById("sum-total").innerText=fmt(t.total);document.getElementById("free-delivery").innerHTML=t.sub>=50000?"🎉 <b>Тегін жеткізу!</b>":"🚚 Тегін жеткізуге <b>"+fmt(50000-t.sub)+"</b> жетпейді";}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderAll()}
+function openPaymentModal(){const t=calcTotals();if(t.total<=0&&!cart.length)return alert("Себет бос!");document.getElementById("modal-amount").innerText=fmt(t.total);document.getElementById("pay-step-1").style.display="block";document.getElementById("pay-step-2").style.display="none";document.getElementById("pay-modal").classList.add("show")}
+function confirmPayment(){const t=calcTotals();bonusBalance=Math.max(0,bonusBalance-t.bonusUsed)+Math.round(t.total*.05);const oid="GF-"+Math.floor(100000+Math.random()*900000);orders.unshift({id:oid,total:t.total,count:cart.reduce((s,i)=>s+i.qty,0),status:"Төленді",date:new Date().toLocaleDateString("kk-KZ")});cart=[];promoDiscountRate=0;document.getElementById("use-bonus").checked=false;document.getElementById("promo-input").value="";document.getElementById("promo-msg").innerText="";document.getElementById("pay-step-1").style.display="none";document.getElementById("pay-step-2").style.display="block";document.getElementById("receipt-info").innerText=`Чек №${oid} • ${fmt(t.total)}`;renderAll()}
+function closeModal(){document.getElementById("pay-modal").classList.remove("show")}
+function renderOrders(){document.getElementById("orders-list").innerHTML=orders.length?orders.map(o=>`<div class="cart-row"><div><b>#${o.id}</b> • ${o.date}<br><span class="badge-ok">${o.status}</span></div><b>${fmt(o.total)}</b></div>`).join(""):"<p class='sub'>Тапсырыс жоқ.</p>"}
+let quizStep=0,quizAnswers={};
+const quizSteps=[
+{title:"Кімге?",opts:[["kyz","💃 Қызға"],["dos","🤝 Досқа"],["ana","❤️ Анама"],["zhigit","🕺 Жігітке"]]},
+{title:"Бюджет?",opts:[["low","25 000 ₸ дейін"],["mid","25 000 – 50 000 ₸"],["high","50 000 ₸+"]]},
+{title:"Мереке?",opts:[["tu","🎂 Туған күн"],["ny","🎄 Жаңа жыл"],["love","💖 Себепсіз"]]}
+];
+function openQuiz(){quizStep=0;quizAnswers={};showQuizStep();document.getElementById("quiz-modal").classList.add("show")}
+function closeQuiz(){document.getElementById("quiz-modal").classList.remove("show")}
+function showQuizStep(){const s=quizSteps[quizStep];document.getElementById("quiz-title").innerText=`${quizStep+1}/3 • ${s.title}`;document.getElementById("quiz-opts").innerHTML=s.opts.map(o=>`<button class="quiz-opt" onclick="quizPick('${o[0]}')">${o[1]}</button>`).join("")}
+function quizPick(v){if(quizStep===0)quizAnswers.whom=v;if(quizStep===1)quizAnswers.budget=v;if(quizStep===2){quizAnswers.occ=v;finishQuiz();return}quizStep++;showQuizStep()}
+function finishQuiz(){closeQuiz();let f=catalog.filter(c=>c.forWhom.includes(quizAnswers.whom));if(quizAnswers.budget==="low")f=f.filter(c=>c.price<=25000);if(quizAnswers.budget==="mid")f=f.filter(c=>c.price>25000&&c.price<=50000);if(quizAnswers.budget==="high")f=f.filter(c=>c.price>50000);if(!f.length)f=catalog.slice(0,2);document.getElementById("budget-filter").value=quizAnswers.budget==="low"?"low":quizAnswers.budget==="mid"?"mid":"high";document.getElementById("cat-filter").value="all";document.getElementById("search-input").value="";renderShop();switchTab("shop");alert(`Сыйлық: ${f.map(x=>x.name).join(" + ")} 🎁`)}
+function luckyGift(){const item=catalog[Math.floor(Math.random()*catalog.length)];document.getElementById("lucky-emoji").innerText="🎲";document.getElementById("lucky-title").innerText="Таңдап жатырмын...";document.getElementById("lucky-modal").classList.add("show");setTimeout(()=>{document.getElementById("lucky-emoji").innerText="🎁";document.getElementById("lucky-title").innerText="Сыйлығың:";document.getElementById("lucky-result").innerHTML=`<img src="${item.img}" style="width:100%;height:170px;object-fit:cover;border-radius:14px"><h3 style="margin:10px 0 4px">${item.name}</h3><p style="color:var(--muted);font-size:13px">${fmt(item.price)} • ${item.cheap}</p><button class="btn-sm primary" style="width:100%" onclick="closeLucky();addToCart(${item.id})">+ Себет</button><button class="btn-sm green" onclick="goCheap(${item.id})">Ең арзан жерге →</button>`},900)}
+function closeLucky(){document.getElementById("lucky-modal").classList.remove("show")}
+</script>
 </body>
 </html>
